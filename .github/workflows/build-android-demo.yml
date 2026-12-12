@@ -1,7 +1,5 @@
 name: AM Wallet APK Build
-"on": ['push branches': mine
-  workflow_dispatch:
-    jobs:
+"on": ['push branches':
   build:
     runs-on: ubuntu-latest
 
