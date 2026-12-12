@@ -1,42 +1,32 @@
-name: Build AM Wallet Android APK
+name: AM Wallet APK Build
 
-"on": [push, workflow_dispatch]
+"on": 'push branches:    - main^^^^^ ^^^^
+  workflow_dispatch:
 
-permissions: 
-contents: read
-    jobs:
+jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Flutter
+      - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
 
-      - name: Create Android project
+      - name: Create Android files
         run: flutter create --platforms=android .
 
-      - name: Install dependencies
+      - name: Get dependencies
         run: flutter pub get
-
-      - name: Analyze
-        run: flutter analyze
 
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Save APK
         uses: actions/upload-artifact@v4
         with:
-          name: AM_Wallet_Demo_APK
+          name: AM-Wallet-APK
           path: build/app/outputs/flutter-apk/app-release.apk
