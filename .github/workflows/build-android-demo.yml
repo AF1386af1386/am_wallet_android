@@ -1,1 +1,41 @@
-{"name":"AM Wallet Android APK","on":{"push":{},"workflow_dispatch":{}},"permissions":{"contents":"read"},"jobs":{"build":{"runs-on":"ubuntu-latest","steps":[{"name":"Checkout","uses":"actions/checkout@v4"},{"name":"Setup Flutter","uses":"subosito/flutter-action@v2","with":{"channel":"stable"}},{"name":"Generate Android platform","run":"flutter create --platforms=android ."},{"name":"Install dependencies","run":"flutter pub get"},{"name":"Build APK","run":"flutter build apk --release"},{"name":"Upload APK","uses":"actions/upload-artifact@v4","with":{"name":"AM-Wallet-APK","path":"build/app/outputs/flutter-apk/app-release.apk","if-no-files-found":"error"}}]}}}
+name: AM Wallet APK
+
+'on':
+  push: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Android SDK components
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+
+      - name: Prepare Flutter
+        run: |
+          flutter doctor -v
+          flutter create --platforms=android .
+          flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release -v
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AM-Wallet-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
