@@ -4,9 +4,7 @@ name: Build AM Wallet Android APK
 
 permissions: 
 contents: read
-    branches: [main]
-
-jobs:
+    jobs:
   build:
     runs-on: ubuntu-latest
 
