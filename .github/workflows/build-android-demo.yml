@@ -1,6 +1,7 @@
 name: Build AM Wallet Android APK
 
 "on": [push, workflow_dispatch]
+
 permissions: 
 contents: read
     branches: [main]
